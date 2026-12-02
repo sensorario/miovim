@@ -158,6 +158,35 @@ install_npm_dependencies() {
     log_success "Dipendenze npm installate!"
 }
 
+# Installa fd (ricerca file veloce, usata da CtrlP)
+install_fd() {
+    if command_exists fd; then
+        log_info "fd già installato: $(fd --version)"
+        return
+    fi
+
+    log_info "Installando fd..."
+    if [[ "$OSTYPE" == "darwin"* ]] && command_exists brew; then
+        brew install fd
+    elif command_exists apt-get; then
+        sudo apt-get install -y fd-find
+        # Su Ubuntu/Debian il binario si chiama fdfind
+        if ! command_exists fd && command_exists fdfind; then
+            mkdir -p "$HOME/.local/bin"
+            ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"
+            log_info "Creato symlink fd → fdfind in ~/.local/bin"
+        fi
+    elif command_exists pacman; then
+        sudo pacman -S fd
+    elif command_exists dnf; then
+        sudo dnf install -y fd-find
+    else
+        log_warning "Non riesco ad installare fd automaticamente. Installalo manualmente: https://github.com/sharkdp/fd"
+        return
+    fi
+    log_success "fd installato!"
+}
+
 # Installa font con icone
 install_fonts() {
     log_info "Installando Nerd Fonts..."
@@ -414,6 +443,7 @@ main() {
     install_vim
     install_nodejs
     install_npm_dependencies
+    install_fd
     install_fonts
     backup_existing_config
     install_vim_config

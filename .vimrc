@@ -181,6 +181,13 @@ let g:ctrlp_custom_ignore={
   \ 'dir':  '\v[\/](\.git|\.hg|\.svn|node_modules|dist|build)$',
   \ 'file': '\v\.(exe|so|dll|log)$',
   \ }
+if executable('fd')
+  let g:ctrlp_user_command = 'fd --type f --hidden --exclude .git . %s'
+elseif executable('rg')
+  let g:ctrlp_user_command = 'rg --files --hidden --glob "!.git" %s'
+endif
+let g:ctrlp_use_caching = 1
+let g:ctrlp_clear_cache_on_exit = 0
 
 " ALE (Linting)
 let g:ale_sign_error='✗'
