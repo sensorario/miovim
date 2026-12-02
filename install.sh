@@ -55,7 +55,11 @@ install_vim() {
     if [[ "$OSTYPE" == "darwin"* ]]; then
         # macOS con Homebrew
         if command_exists brew; then
-            brew install vim
+            if brew list --formula 2>/dev/null | grep -q '^macvim$'; then
+                log_info "macvim rilevato — uso vim da macvim, skip brew install vim"
+            else
+                brew install vim
+            fi
         else
             log_error "Homebrew non trovato. Installalo prima."
             exit 1
