@@ -182,10 +182,13 @@ let g:ctrlp_custom_ignore={
   \ 'file': '\v\.(exe|so|dll|log)$',
   \ }
 if executable('fd')
-  let g:ctrlp_user_command = 'fd --type f --hidden --exclude .git . %s'
+  let g:ctrlp_user_command = 'fd --type f --hidden --exclude .git --exclude node_modules --exclude vendor --exclude dist --exclude build . %s'
 elseif executable('rg')
-  let g:ctrlp_user_command = 'rg --files --hidden --glob "!.git" %s'
+  let g:ctrlp_user_command = 'rg --files --hidden --glob "!.git" --glob "!node_modules" --glob "!vendor" --glob "!dist" --glob "!build" %s'
+else
+  let g:ctrlp_user_command = ['.git', 'cd %s && git ls-files -co --exclude-standard']
 endif
+let g:ctrlp_max_files = 10000
 let g:ctrlp_use_caching = 1
 let g:ctrlp_clear_cache_on_exit = 0
 
