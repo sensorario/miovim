@@ -63,6 +63,9 @@ Plug 'dense-analysis/ale'             " Linting asincrono
 " Debugging
 Plug 'puremourning/vimspector'        " Debugger
 
+" Test runner
+Plug 'vim-test/vim-test'              " Esecuzione test (PHPUnit, Jest, ecc.)
+
 call plug#end()
 
 " ============================================================================
@@ -220,6 +223,10 @@ let g:gitgutter_enabled=1
 let g:gitgutter_map_keys=0
 let g:gitgutter_highlight_lines=0
 
+" vim-test
+let g:test#strategy = 'terminal'
+let test#php#phpunit#executable = 'php vendor/bin/phpunit'
+
 " ============================================================================
 " Mappature tasti
 " ============================================================================
@@ -275,6 +282,12 @@ nnoremap <leader>a :Ack<Space>
 nnoremap <leader>s :%s/\<<C-r><C-w>\>/
 vnoremap <leader>s :s/\%V
 
+" Test runner (PHP/altri)
+nnoremap <leader>tn :TestNearest<CR>
+nnoremap <leader>tf :TestFile<CR>
+nnoremap <leader>ts :TestSuite<CR>
+nnoremap <leader>tl :TestLast<CR>
+
 " ============================================================================
 " Autocomandi
 " ============================================================================
@@ -312,6 +325,15 @@ augroup END
 " ============================================================================
 " Funzioni personalizzate
 " ============================================================================
+
+" vim-test
+let g:test#strategy = 'vimterminal'
+
+nmap <leader>tn :TestNearest<CR>
+nmap <leader>tf :TestFile<CR>
+nmap <leader>ts :TestSuite<CR>
+nmap <leader>tl :TestLast<CR>
+nmap <leader>tv :TestVisit<CR>
 
 " Funzione per aprire terminale
 function! OpenTerminal()

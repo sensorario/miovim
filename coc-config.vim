@@ -157,7 +157,7 @@ function! ToggleFormatOnSave()
   endif
 endfunction
 
-nnoremap <leader>tf :call ToggleFormatOnSave()<CR>
+nnoremap <leader>tF :call ToggleFormatOnSave()<CR>
 
 " Prettier status line integration (come VS Code)
 function! PrettierStatus()
